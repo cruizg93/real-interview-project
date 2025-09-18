@@ -34,7 +34,7 @@ public class MovieCatalogService {
             throw new IllegalArgumentException("Year must not be null");
         }
 
-        return moviesRepository.findAllByTitleIgnoreCaseAndYear(title, year);
+        return moviesRepository.findAllByTitleIgnoreCaseAndReleaseYear(title, year);
     }
 
 
@@ -43,6 +43,6 @@ public class MovieCatalogService {
             throw new IllegalArgumentException("Year must not be null");
         }
 
-        return moviesRepository.findAllByYear(year);
+        return moviesRepository.findAllByReleaseYear(year);
     }
 }

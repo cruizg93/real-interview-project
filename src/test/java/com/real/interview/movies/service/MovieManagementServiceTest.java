@@ -30,7 +30,7 @@ class MovieManagementServiceTest {
 
         Movie captured = mappedMovie.getValue();
         assertEquals(title, captured.getTitle());
-        assertEquals(2025, captured.getYear());
+        assertEquals(2025, captured.getReleaseYear());
         assertNull( captured.getGenre());
     }
 

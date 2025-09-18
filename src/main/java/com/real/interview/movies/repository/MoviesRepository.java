@@ -10,6 +10,6 @@ import java.util.List;
 public interface MoviesRepository extends CrudRepository<Movie, String> {
 
     List<Movie> findAllByTitleIgnoreCase(String title);
-    List<Movie> findAllByTitleIgnoreCaseAndYear(String title, Integer year);
-    List<Movie> findAllByYear(Integer year);
+    List<Movie> findAllByTitleIgnoreCaseAndReleaseYear(String title, Integer year);
+    List<Movie> findAllByReleaseYear(Integer year);
 }

@@ -22,7 +22,7 @@ public class Movie {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     private String title;
-    private Integer year;
+    private Integer releaseYear;
     private String genre;
 
     private LocalDateTime createdDate;

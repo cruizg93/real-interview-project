@@ -8,9 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-
 import static com.real.interview.shared.utils.DateUtils.getNow;
 
 @RequiredArgsConstructor
@@ -23,7 +20,7 @@ public class MovieManagementService {
     public Movie create(CreateMovieRequest request) {
         Movie movie = Movie.builder()
                 .title(request.getTitle())
-                .year(request.getYear())
+                .releaseYear(request.getYear())
                 .genre(request.getGenre())
                 .createdDate(getNow())
                 .lastModified(null)
@@ -38,7 +35,7 @@ public class MovieManagementService {
                 .orElseThrow(() -> new IllegalAccessException(String.format("Movie by Id %s was not found", id)));
 
         movie.setTitle(request.getTitle());
-        movie.setYear(request.getYear());
+        movie.setReleaseYear(request.getYear());
         movie.setGenre(request.getGenre());
         movie.setLastModified(getNow());
 
@@ -50,5 +47,12 @@ public class MovieManagementService {
                 .orElseThrow(() -> new IllegalAccessException(String.format("Movie by Id %s was not found", id)));
 
         moviesRepository.delete(movie);
+    }
+
+    public Movie findById(String id) throws IllegalAccessException {
+        Movie movie = moviesRepository.findById(id)
+                .orElseThrow(() -> new IllegalAccessException(String.format("Movie by Id %s was not found", id)));
+
+        return movie;
     }
 }
